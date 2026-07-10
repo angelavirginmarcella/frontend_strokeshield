@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "636011420760",
+    "project_id": "strokeshield-ecafb",
+    "storage_bucket": "strokeshield-ecafb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:636011420760:android:d6a13f23454f2be717be2d",
+        "android_client_info": {
+          "package_name": "com.capstone.flutter_capstoness"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "636011420760-n5o4tu93m1jcsq4rqb35rdvgvmo4dk79.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.capstone.flutter_capstoness",
+            "certificate_hash": "2a6464af3e66ced9f3ceec71a41113ee361ab5df"
+          }
+        },
+        {
+          "client_id": "636011420760-j38mr8soc86ulukhjqgicfhce7co4q7d.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAKKNdIZUt4hhaNvsdLZOy3fQsuwRQ4NnA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "636011420760-j38mr8soc86ulukhjqgicfhce7co4q7d.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

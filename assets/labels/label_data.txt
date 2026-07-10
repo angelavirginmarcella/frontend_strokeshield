@@ -1,0 +1,5 @@
+['adu sisi kelingking' 'adu sisi telunjuk' 'menekan jari jari'
+ 'menekan pergelangan' 'menepuk jari' 'menepuk paha' 'menepuk perut'
+ 'menepuk pinggang' 'menepuk punggung tangan' 'menepuk samping betis'
+ 'menepuk sela jari jari' 'mengetuk lengan dan bahu' 'silang ibu jari'
+ 'tepuk tangan']
