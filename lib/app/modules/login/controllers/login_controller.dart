@@ -38,6 +38,13 @@ class LoginController extends GetxController {
         await prefs.setString('user_password', password);
         await prefs.setString('user_id', data['id']);
 
+        if (data['tanggal_lahir'] != null) {
+          await prefs.setString('user_tanggal_lahir', data['tanggal_lahir'].toString());
+        }
+        if (data['jenis_kelamin'] != null) {
+          await prefs.setString('user_jenis_kelamin', data['jenis_kelamin'].toString());
+        }
+
         if (data['foto_profil'] != null && data['foto_profil'].toString().isNotEmpty) {
           final photoStr = data['foto_profil'].toString();
           await prefs.setString('user_photo_$email', photoStr);

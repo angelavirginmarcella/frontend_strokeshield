@@ -20,6 +20,51 @@ class ScreeningController extends GetxController {
   final tinggiBadan = TextEditingController();
   final bmi = TextEditingController();
 
+  @override
+  void onInit() {
+    super.onInit();
+    print("ScreeningController onInit dipanggil!");
+    _loadUserData();
+  }
+
+  Future<void> _loadUserData() async {
+    print("Mulai memuat data dari SharedPreferences...");
+    final prefs = await SharedPreferences.getInstance();
+    final userTanggalLahir = prefs.getString('user_tanggal_lahir');
+    final userJenisKelamin = prefs.getString('user_jenis_kelamin');
+    final userTinggiBadan = prefs.getString('user_tinggi_badan');
+
+    print("Data dari SharedPreferences -> Tgl Lahir: \$userTanggalLahir, Jenis Kelamin: \$userJenisKelamin, Tinggi: \$userTinggiBadan");
+
+    if (userJenisKelamin != null && userJenisKelamin.isNotEmpty) {
+      jenisKelamin.text = userJenisKelamin;
+      print("Jenis Kelamin diset ke: \$userJenisKelamin");
+    }
+
+    if (userTanggalLahir != null && userTanggalLahir.isNotEmpty) {
+      try {
+        final dob = DateTime.parse(userTanggalLahir);
+        final today = DateTime.now();
+        int age = today.year - dob.year;
+        if (today.month < dob.month || (today.month == dob.month && today.day < dob.day)) {
+          age--;
+        }
+        umur.text = age.toString();
+        print("Umur dihitung dan diset ke: \$age");
+      } catch (e) {
+        print("Error parsing date: \$e");
+      }
+    } else {
+      print("userTanggalLahir kosong atau null");
+    }
+
+    if (userTinggiBadan != null && userTinggiBadan.isNotEmpty) {
+      tinggiBadan.text = userTinggiBadan;
+      print("Tinggi Badan diset ke: \$userTinggiBadan");
+      hitungBMI();
+    }
+  }
+
   void hitungBMI() {
     final berat = double.tryParse(beratBadan.text) ?? 0;
     final tinggi = double.tryParse(tinggiBadan.text) ?? 0;

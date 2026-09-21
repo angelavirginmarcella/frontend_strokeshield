@@ -38,7 +38,7 @@ dependencies:
   camera: ^0.10.4
   camera_web: ^0.3.1+5
   get_storage: ^2.1.1
-  firebase_core: ^2.24.2
+  firebase_core: ^2.32.0
   firebase_auth: ^4.17.6
   google_sign_in: ^6.2.1
   video_player: ^2.7.0
@@ -54,6 +54,8 @@ dependencies:
   get: ^4.7.2
   shared_preferences: ^2.2.2
   fl_chart: ^0.66.2
+  firebase_messaging: ^14.9.4
+  flutter_local_notifications: ^19.5.0
 
 dev_dependencies:
   flutter_test:

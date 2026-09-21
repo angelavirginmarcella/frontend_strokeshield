@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:flutter_capstoness/app/services/api_service.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 
@@ -42,8 +43,9 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
     }
 
     try {
+      final apiService = Get.find<ApiService>();
       final response = await http.post(
-        Uri.parse('https://burro-growing-falcon.ngrok-free.app/api/reset-password'),
+        Uri.parse('${apiService.baseUrl}/api/reset-password'),
         headers: {"Content-Type": "application/json"},
         body: jsonEncode({
           "email": email,

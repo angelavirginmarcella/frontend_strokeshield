@@ -288,6 +288,18 @@ class AccountView extends GetView<AccountController> {
                             false,
                           ),
                           const SizedBox(height: 16),
+                          _buildDatePicker(context),
+                          const SizedBox(height: 16),
+                          _buildDropdownField(),
+                          const SizedBox(height: 16),
+                          _buildInputField(
+                            Icons.height,
+                            'Tinggi Badan (cm)',
+                            controller.tinggiBadanController,
+                            false,
+                            keyboardType: TextInputType.number,
+                          ),
+                          const SizedBox(height: 16),
                           Obx(() => _buildPasswordField()),
                         ],
                       ),
@@ -339,10 +351,12 @@ class AccountView extends GetView<AccountController> {
     String hint,
     TextEditingController controller,
     bool obscureText,
+    {TextInputType keyboardType = TextInputType.text}
   ) {
     return TextFormField(
       controller: controller,
       obscureText: obscureText,
+      keyboardType: keyboardType,
       decoration: InputDecoration(
         prefixIcon: Icon(icon, color: Colors.pinkAccent),
         hintText: hint,
@@ -436,5 +450,79 @@ class AccountView extends GetView<AccountController> {
       ),
       child: const Icon(Icons.person, size: 50, color: Colors.white),
     );
+  }
+
+  Widget _buildDatePicker(BuildContext context) {
+    return TextFormField(
+      controller: controller.tanggalLahirController,
+      readOnly: true,
+      onTap: () async {
+        DateTime? pickedDate = await showDatePicker(
+          context: context,
+          initialDate: DateTime.now(),
+          firstDate: DateTime(1900),
+          lastDate: DateTime.now(),
+        );
+        if (pickedDate != null) {
+          String formattedDate = "${pickedDate.year}-${pickedDate.month.toString().padLeft(2, '0')}-${pickedDate.day.toString().padLeft(2, '0')}";
+          controller.tanggalLahirController.text = formattedDate;
+        }
+      },
+      decoration: InputDecoration(
+        prefixIcon: Icon(Icons.calendar_today, color: Colors.pinkAccent),
+        hintText: 'Tanggal Lahir',
+        filled: true,
+        fillColor: Colors.grey.shade50,
+        contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: BorderSide.none,
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: BorderSide(color: Colors.pinkAccent, width: 2),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: BorderSide(color: Colors.grey.shade200),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDropdownField() {
+    return Obx(() => Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      decoration: BoxDecoration(
+        color: Colors.grey.shade50,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Colors.grey.shade200),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.person_outline, color: Colors.pinkAccent),
+          const SizedBox(width: 12),
+          Expanded(
+            child: DropdownButtonHideUnderline(
+              child: DropdownButton<String>(
+                value: controller.jenisKelamin.value.isEmpty ? null : controller.jenisKelamin.value,
+                hint: Text('Jenis Kelamin', style: TextStyle(color: Colors.grey[600], fontSize: 16)),
+                isExpanded: true,
+                icon: Icon(Icons.arrow_drop_down, color: Colors.pinkAccent),
+                items: const [
+                  DropdownMenuItem(value: '0', child: Text('Pria', style: TextStyle(fontSize: 16))),
+                  DropdownMenuItem(value: '1', child: Text('Wanita', style: TextStyle(fontSize: 16))),
+                ],
+                onChanged: (val) {
+                  if (val != null) {
+                    controller.jenisKelamin.value = val;
+                  }
+                },
+              ),
+            ),
+          ),
+        ],
+      ),
+    ));
   }
 }

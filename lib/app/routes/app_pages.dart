@@ -39,15 +39,22 @@ import '../modules/unhealthy_food/bindings/unhealthy_food_binding.dart';
 import '../modules/unhealthy_food/views/unhealthy_food_view.dart';
 import '../modules/exercise_history/bindings/exercise_history_binding.dart';
 import '../modules/exercise_history/views/exercise_history_view.dart';
+import '../modules/splash/bindings/splash_binding.dart';
+import '../modules/splash/views/splash_view.dart';
 
 part 'app_routes.dart';
 
 class AppPages {
   AppPages._();
 
-  static const INITIAL = Routes.HOME;
+  static const INITIAL = Routes.SPLASH;
 
   static final routes = [
+    GetPage(
+      name: _Paths.SPLASH,
+      page: () => const SplashView(),
+      binding: SplashBinding(),
+    ),
     GetPage(
       name: _Paths.LANDING_PAGE,
       page: () => LandingPage(),

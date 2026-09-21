@@ -4,20 +4,23 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 
 class ApiService extends GetxService {
-  // final String baseUrl = "https://51ef-2400-9800-aa0-da93-cd70-792f-eab0-5de9.ngrok-free.app";
   final String baseUrl = "https://burro-growing-falcon.ngrok-free.app";
+  //final String baseUrl = "https://strokeshield.my.id";
 
   // ================== REGISTER ==================
   Future<Map<String, dynamic>> register({
     required String nama,
     required String email,
     required String password,
+    required String tanggalLahir,
+    required String jenisKelamin,
+    required String tinggiBadan,
   }) async {
     final url = Uri.parse("$baseUrl/api/register");
     final response = await http.post(
       url,
       headers: {'Content-Type': 'application/json'},
-      body: jsonEncode({"nama": nama, "email": email, "password": password}),
+      body: jsonEncode({"nama": nama, "email": email, "password": password, "tanggal_lahir": tanggalLahir, "jenis_kelamin": jenisKelamin, "tinggi_badan": tinggiBadan}),
     );
     return _handleResponse(response);
   }
@@ -38,6 +41,12 @@ class ApiService extends GetxService {
     if (data['status'] == 'success') {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString('token', data['data']['access_token']);
+      await prefs.setString('user_id', data['data']['id'].toString());
+      await prefs.setString('user_email', data['data']['email'] ?? '');
+      await prefs.setString('user_name', data['data']['nama'] ?? '');
+      await prefs.setString('user_tanggal_lahir', data['data']['tanggal_lahir'] ?? '');
+      await prefs.setString('user_jenis_kelamin', data['data']['jenis_kelamin'] ?? '');
+      await prefs.setString('user_tinggi_badan', data['data']['tinggi_badan'] ?? '');
     }
     return data;
   }
@@ -156,6 +165,9 @@ class ApiService extends GetxService {
     required String email,
     required String password,
     String? fotoProfil,
+    String? tanggalLahir,
+    String? jenisKelamin,
+    String? tinggiBadan,
   }) async {
     final url = Uri.parse("$baseUrl/api/user/$userId");
     final Map<String, dynamic> body = {
@@ -167,6 +179,15 @@ class ApiService extends GetxService {
     }
     if (fotoProfil != null) {
       body["foto_profil"] = fotoProfil;
+    }
+    if (tanggalLahir != null) {
+      body["tanggal_lahir"] = tanggalLahir;
+    }
+    if (jenisKelamin != null) {
+      body["jenis_kelamin"] = jenisKelamin;
+    }
+    if (tinggiBadan != null) {
+      body["tinggi_badan"] = tinggiBadan;
     }
     final response = await http.put(
       url,
@@ -211,6 +232,21 @@ class ApiService extends GetxService {
       return rawData.cast<Map<String, dynamic>>();
     } else {
       throw Exception(body['message'] ?? 'Gagal ambil histori gerakan senam');
+    }
+  }
+
+  // ================== FCM TOKEN ==================
+  Future<void> saveFcmToken(String userId, String token) async {
+    final url = Uri.parse("$baseUrl/api/user/$userId/fcm-token");
+    try {
+      final response = await http.put(
+        url,
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({"fcm_token": token}),
+      );
+      print("FCM Token saved: ${response.body}");
+    } catch (e) {
+      print("Failed to save FCM token: $e");
     }
   }
 }

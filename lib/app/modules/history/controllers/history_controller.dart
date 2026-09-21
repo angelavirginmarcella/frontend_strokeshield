@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter_capstoness/app/services/api_service.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
@@ -7,7 +8,7 @@ class HistoryController extends GetxController {
   var historyData = <Map<String, dynamic>>[].obs;
   var isLoading = true.obs;
 
-  final String baseUrl = "https://burro-growing-falcon.ngrok-free.app"; // Ganti sesuai IP kamu
+  String get baseUrl => Get.find<ApiService>().baseUrl;
 
   @override
   void onInit() {

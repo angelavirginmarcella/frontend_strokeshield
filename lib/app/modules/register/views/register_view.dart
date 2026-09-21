@@ -47,11 +47,28 @@ class RegisterView extends StatelessWidget {
               ),
               SizedBox(height: 15),
 
+              _buildDatePicker(context),
+              SizedBox(height: 15),
+
+              _buildDropdownField(),
+              SizedBox(height: 15),
+
+              _buildTextField(
+                controller: controller.tinggiBadanController,
+                icon: Icons.height,
+                hintText: 'Masukkan Tinggi Badan (cm)',
+                keyboardType: TextInputType.number,
+              ),
+              SizedBox(height: 15),
+
               Obx(() => _buildPasswordField()),
               SizedBox(height: 30),
 
-              ElevatedButton(
-                onPressed: controller.registerUser,
+              Obx(() => ElevatedButton(
+                onPressed: controller.isLoading.value ? null : () {
+                  print("Tombol Registrasi Ditekan!");
+                  controller.registerUser();
+                },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.pink[600],
                   minimumSize: Size(double.infinity, 55),
@@ -60,11 +77,13 @@ class RegisterView extends StatelessWidget {
                   ),
                   elevation: 6,
                 ),
-                child: Text(
-                  'Registrasi',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-                ),
-              ),
+                child: controller.isLoading.value
+                    ? CircularProgressIndicator(color: Colors.white)
+                    : Text(
+                        'Registrasi',
+                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+                      ),
+              )),
               SizedBox(height: 20),
 
               TextButton(
@@ -89,6 +108,7 @@ class RegisterView extends StatelessWidget {
     required TextEditingController controller,
     required IconData icon,
     required String hintText,
+    TextInputType keyboardType = TextInputType.text,
   }) {
     return Container(
       decoration: BoxDecoration(
@@ -104,6 +124,7 @@ class RegisterView extends StatelessWidget {
       ),
       child: TextField(
         controller: controller,
+        keyboardType: keyboardType,
         style: TextStyle(fontSize: 16),
         decoration: InputDecoration(
           prefixIcon: Icon(icon, color: Colors.pink[400]),
@@ -151,5 +172,89 @@ class RegisterView extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  Widget _buildDatePicker(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(40),
+        border: Border.all(color: Colors.pink[300]!),
+        color: Colors.white,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.1),
+            blurRadius: 8,
+            offset: Offset(0, 4),
+          ),
+        ],
+      ),
+      child: TextField(
+        controller: controller.tanggalLahirController,
+        readOnly: true,
+        onTap: () async {
+          DateTime? pickedDate = await showDatePicker(
+            context: context,
+            initialDate: DateTime.now(),
+            firstDate: DateTime(1900),
+            lastDate: DateTime.now(),
+          );
+          if (pickedDate != null) {
+            String formattedDate = "${pickedDate.year}-${pickedDate.month.toString().padLeft(2, '0')}-${pickedDate.day.toString().padLeft(2, '0')}";
+            controller.tanggalLahirController.text = formattedDate;
+          }
+        },
+        style: TextStyle(fontSize: 16),
+        decoration: InputDecoration(
+          prefixIcon: Icon(Icons.calendar_today, color: Colors.pink[400]),
+          hintText: 'Tanggal Lahir',
+          hintStyle: TextStyle(color: Colors.grey[600]),
+          border: InputBorder.none,
+          contentPadding: EdgeInsets.symmetric(vertical: 18, horizontal: 20),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDropdownField() {
+    return Obx(() => Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(40),
+        border: Border.all(color: Colors.pink[300]!),
+        color: Colors.white,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.1),
+            blurRadius: 8,
+            offset: Offset(0, 4),
+          ),
+        ],
+      ),
+      padding: EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+      child: Row(
+        children: [
+          Icon(Icons.person_outline, color: Colors.pink[400]),
+          SizedBox(width: 15),
+          Expanded(
+            child: DropdownButtonHideUnderline(
+              child: DropdownButton<String>(
+                value: controller.jenisKelamin.value.isEmpty ? null : controller.jenisKelamin.value,
+                hint: Text('Jenis Kelamin', style: TextStyle(color: Colors.grey[600], fontSize: 16)),
+                isExpanded: true,
+                icon: Icon(Icons.arrow_drop_down, color: Colors.pink[400]),
+                items: [
+                  DropdownMenuItem(value: '0', child: Text('Pria', style: TextStyle(fontSize: 16))),
+                  DropdownMenuItem(value: '1', child: Text('Wanita', style: TextStyle(fontSize: 16))),
+                ],
+                onChanged: (val) {
+                  if (val != null) {
+                    controller.jenisKelamin.value = val;
+                  }
+                },
+              ),
+            ),
+          ),
+        ],
+      ),
+    ));
   }
 }

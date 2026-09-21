@@ -17,185 +17,132 @@ class MakananView extends GetView<HomeController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.pink[50],
+      backgroundColor: Colors.white,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Header dengan ilustrasi
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [Colors.pink[100]!, Colors.pinkAccent.shade100],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  borderRadius: BorderRadius.circular(24),
-                ),
-                child: Row(
-                  children: [
-                    const Icon(Icons.restaurant_menu, color: Colors.white, size: 40),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Text(
-                            "🍽️ Ayo Cek Disini!",
-                            style: TextStyle(
-                              fontSize: 22,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            "Temukan informasi penting tentang pola makan sehat",
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: Colors.white.withOpacity(0.9),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
+              // Header
+              Text(
+                "Pola Makan Sehat",
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.w800,
+                  color: Colors.pink.shade800,
+                  letterSpacing: -0.5,
                 ),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 8),
+              Text(
+                "Temukan informasi penting tentang pola makan sehat dan rekomendasi menu harianmu.",
+                style: TextStyle(
+                  fontSize: 16,
+                  color: Colors.grey.shade600,
+                  height: 1.5,
+                ),
+              ),
+              const SizedBox(height: 32),
 
-              // Tab Navigator yang lebih menarik
+              // Tab Navigator - Minimalist
               Obx(() {
                 return Container(
                   decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(32),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.pink.shade100,
-                        blurRadius: 8,
-                        offset: const Offset(0, 2),
-                      ),
-                    ],
+                    border: Border(
+                      bottom: BorderSide(color: Colors.grey.shade200, width: 1),
+                    ),
                   ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(6),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: List.generate(titles.length, (index) {
-                        bool isSelected = controller.selectedIndex.value == index;
-                        return Expanded(
-                          child: GestureDetector(
-                            onTap: () {
-                              controller.changeTab(index);
-                              if (index == 0) {
-                                Get.toNamed(Routes.HEALTHY_FOOD);
-                              } else if (index == 1) {
-                                Get.toNamed(Routes.UNHEALTHY_FOOD);
-                              } else if (index == 2) {
-                                Get.toNamed('/daily-menu');
-                              }
-                            },
-                            child: AnimatedContainer(
-                              duration: const Duration(milliseconds: 250),
-                              padding: const EdgeInsets.symmetric(vertical: 12),
-                              decoration: BoxDecoration(
-                                color: isSelected ? Colors.pinkAccent : Colors.transparent,
-                                borderRadius: BorderRadius.circular(28),
-                              ),
-                              child: Column(
-                                children: [
-                                  Icon(
-                                    icons[index],
-                                    color: isSelected ? Colors.white : Colors.pinkAccent,
-                                    size: 24,
-                                  ),
-                                  const SizedBox(height: 6),
-                                  Text(
-                                    titles[index],
-                                    style: TextStyle(
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.w600,
-                                      color: isSelected ? Colors.white : Colors.pinkAccent,
-                                    ),
-                                  ),
-                                ],
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: List.generate(titles.length, (index) {
+                      bool isSelected = controller.selectedIndex.value == index;
+                      return Expanded(
+                        child: GestureDetector(
+                          onTap: () {
+                            controller.changeTab(index);
+                            if (index == 0) {
+                              Get.toNamed(Routes.HEALTHY_FOOD);
+                            } else if (index == 1) {
+                              Get.toNamed(Routes.UNHEALTHY_FOOD);
+                            } else if (index == 2) {
+                              Get.toNamed('/daily-menu');
+                            }
+                          },
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(vertical: 16),
+                            decoration: BoxDecoration(
+                              border: Border(
+                                bottom: BorderSide(
+                                  color: isSelected ? Colors.pinkAccent : Colors.transparent,
+                                  width: 2,
+                                ),
                               ),
                             ),
+                            child: Column(
+                              children: [
+                                Icon(
+                                  icons[index],
+                                  color: isSelected ? Colors.pinkAccent : Colors.grey.shade400,
+                                  size: 20,
+                                ),
+                                const SizedBox(height: 8),
+                                Text(
+                                  titles[index],
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                                    color: isSelected ? Colors.pinkAccent : Colors.grey.shade500,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                        );
-                      }),
-                    ),
+                        ),
+                      );
+                    }),
                   ),
                 );
               }),
 
-              const SizedBox(height: 30),
+              const SizedBox(height: 32),
 
-              // Quote card dengan desain lebih menarik
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [Colors.pink.shade50, Colors.white],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
+              // Quote - Simple typography
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.format_quote_rounded, color: Colors.pinkAccent.shade100, size: 40),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      "Mencegah lebih baik daripada mengobati. Mulailah dari piring makanmu hari ini.",
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontStyle: FontStyle.italic,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.grey.shade800,
+                        height: 1.5,
+                      ),
+                    ),
                   ),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: Colors.pinkAccent.withOpacity(0.3)),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.pink.shade100,
-                      blurRadius: 6,
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
-                ),
-                child: Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        color: Colors.pinkAccent.withOpacity(0.2),
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(Icons.format_quote, color: Colors.pinkAccent, size: 28),
-                    ),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: Text(
-                        "\"Mencegah lebih baik daripada mengobati. Mulailah dari piring makanmu hari ini.\"",
-                        style: const TextStyle(
-                          fontSize: 14,
-                          fontStyle: FontStyle.italic,
-                          fontWeight: FontWeight.w500,
-                          color: Colors.black87,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+                ],
               ),
 
-              const SizedBox(height: 30),
+              const SizedBox(height: 40),
 
               // Section Tips Sehat Hari Ini
-              _buildSectionHeader(Icons.health_and_safety, "Tips Sehat Hari Ini"),
-              const SizedBox(height: 12),
+              _buildSectionHeader(Icons.health_and_safety_outlined, "Tips Sehat Hari Ini"),
+              const SizedBox(height: 16),
               ..._buildTips(),
 
-              const SizedBox(height: 30),
+              const SizedBox(height: 40),
 
               // Section Fakta Menarik
               _buildSectionHeader(Icons.lightbulb_outline, "Fakta Menarik"),
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
               ..._buildFacts(),
 
-              const SizedBox(height: 20),
+              const SizedBox(height: 40),
             ],
           ),
         ),
@@ -206,21 +153,14 @@ class MakananView extends GetView<HomeController> {
   Widget _buildSectionHeader(IconData icon, String title) {
     return Row(
       children: [
-        Container(
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: Colors.pinkAccent.withOpacity(0.2),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Icon(icon, color: Colors.pinkAccent, size: 22),
-        ),
+        Icon(icon, color: Colors.pinkAccent, size: 24),
         const SizedBox(width: 12),
         Text(
           title,
-          style: const TextStyle(
-            fontSize: 18,
+          style: TextStyle(
+            fontSize: 20,
             fontWeight: FontWeight.bold,
-            color: Colors.pink,
+            color: Colors.grey.shade900,
           ),
         ),
       ],
@@ -229,43 +169,35 @@ class MakananView extends GetView<HomeController> {
 
   List<Widget> _buildTips() {
     final tips = [
-      {"icon": Icons.water_drop, "text": "Minum air putih minimal 8 gelas sehari."},
-      {"icon": Icons.ramen_dining, "text": "Batasi konsumsi garam maksimal 1 sendok teh per hari."},
-      {"icon": Icons.directions_run, "text": "Rutin olahraga minimal 30 menit setiap hari."},
-      {"icon": Icons.bedtime, "text": "Tidur cukup minimal 7 jam per malam."},
-      {"icon": Icons.agriculture, "text": "Perbanyak makan sayur dan buah lokal."},
+      {"icon": Icons.water_drop_outlined, "text": "Minum air putih minimal 8 gelas sehari."},
+      {"icon": Icons.ramen_dining_outlined, "text": "Batasi konsumsi garam maksimal 1 sendok teh per hari."},
+      {"icon": Icons.directions_run_outlined, "text": "Rutin olahraga minimal 30 menit setiap hari."},
+      {"icon": Icons.bedtime_outlined, "text": "Tidur cukup minimal 7 jam per malam."},
+      {"icon": Icons.agriculture_outlined, "text": "Perbanyak makan sayur dan buah lokal."},
     ];
 
     return tips.map((tip) {
-      return Container(
-        margin: const EdgeInsets.symmetric(vertical: 8),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.pink.shade50,
-              blurRadius: 4,
-              offset: const Offset(0, 2),
-            ),
-          ],
-        ),
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 20.0),
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
-              padding: const EdgeInsets.all(6),
+              padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: Colors.green.withOpacity(0.1),
-                shape: BoxShape.circle,
+                color: Colors.green.shade50,
+                borderRadius: BorderRadius.circular(8),
               ),
-              child: Icon(tip["icon"] as IconData, color: Colors.green, size: 18),
+              child: Icon(tip["icon"] as IconData, color: Colors.green.shade600, size: 20),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: 16),
             Expanded(
-              child: Text(
-                tip["text"] as String,
-                style: const TextStyle(fontSize: 14, color: Colors.black87),
+              child: Padding(
+                padding: const EdgeInsets.only(top: 6.0),
+                child: Text(
+                  tip["text"] as String,
+                  style: TextStyle(fontSize: 15, color: Colors.grey.shade800, height: 1.4),
+                ),
               ),
             ),
           ],
@@ -278,7 +210,7 @@ class MakananView extends GetView<HomeController> {
     final facts = [
       {
         "icon": FontAwesomeIcons.heartbeat,
-        "text": "Tahukah kamu? Makan pisang tiap hari bisa menurunkan tekanan darah.",
+        "text": "Makan pisang tiap hari bisa menurunkan tekanan darah.",
         "color": Colors.redAccent,
       },
       {
@@ -294,40 +226,27 @@ class MakananView extends GetView<HomeController> {
     ];
 
     return facts.map((fact) {
-      return Container(
-        margin: const EdgeInsets.only(top: 12),
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [Colors.white, Colors.pink.shade50],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.pink.shade100,
-              blurRadius: 6,
-              offset: const Offset(0, 3),
-            ),
-          ],
-          border: Border.all(color: Colors.pinkAccent.withOpacity(0.2)),
-        ),
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 24.0),
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
-              padding: const EdgeInsets.all(8),
+              padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: (fact["color"] as Color).withOpacity(0.2),
-                shape: BoxShape.circle,
+                color: (fact["color"] as Color).withOpacity(0.1),
+                borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(fact["icon"] as IconData, color: fact["color"] as Color, size: 22),
+              child: Icon(fact["icon"] as IconData, color: fact["color"] as Color, size: 20),
             ),
             const SizedBox(width: 16),
             Expanded(
-              child: Text(
-                fact["text"] as String,
-                style: const TextStyle(fontSize: 14, height: 1.4, color: Colors.black87),
+              child: Padding(
+                padding: const EdgeInsets.only(top: 8.0),
+                child: Text(
+                  fact["text"] as String,
+                  style: TextStyle(fontSize: 15, color: Colors.grey.shade800, height: 1.4),
+                ),
               ),
             ),
           ],

@@ -57,3 +57,4 @@ class LandingPageController extends GetxController {
     }
   }
 }
+

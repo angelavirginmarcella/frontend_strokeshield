@@ -74,12 +74,21 @@ class ScreeningView extends GetView<ScreeningController> {
     int? merokok;
     int? polaMakan;
     int? aktivitasFisik;
-    int? jenisKelamin;
+    int? jenisKelamin = int.tryParse(controller.jenisKelamin.text);
 
     return Padding(
       padding: const EdgeInsets.all(16),
       child: StatefulBuilder(
         builder: (context, setState) {
+          controller.jenisKelamin.addListener(() {
+            if (jenisKelamin != int.tryParse(controller.jenisKelamin.text)) {
+              if (context.mounted) {
+                setState(() {
+                  jenisKelamin = int.tryParse(controller.jenisKelamin.text);
+                });
+              }
+            }
+          });
           return Form(
             key: formKey,
             child: ListView(
@@ -95,6 +104,7 @@ class ScreeningView extends GetView<ScreeningController> {
                       label: "Umur",
                       controller: controller.umur,
                       icon: Icons.cake,
+                      readOnly: true,
                     ),
 
                     const SizedBox(height: 12),
@@ -106,6 +116,7 @@ class ScreeningView extends GetView<ScreeningController> {
                         'Wanita': 1,
                         'Pria': 0,
                       },
+                      isReadOnly: true,
                       onChanged: (val) {
                         setState(() {
                           jenisKelamin = val;
@@ -200,6 +211,16 @@ class ScreeningView extends GetView<ScreeningController> {
                               val.toString();
                         });
                       },
+                    ),
+
+                    const SizedBox(height: 4),
+                    const Text(
+                      "*Apakah ada riwayat keluarga yang terkena stroke?",
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: Colors.grey,
+                        fontStyle: FontStyle.italic,
+                      ),
                     ),
 
                     const SizedBox(height: 14),
@@ -483,6 +504,7 @@ class ScreeningView extends GetView<ScreeningController> {
     required int? value,
     required Map<String, int> options,
     required ValueChanged<int> onChanged,
+    bool isReadOnly = false,
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -508,7 +530,7 @@ class ScreeningView extends GetView<ScreeningController> {
                     : Colors.black87,
                 fontWeight: FontWeight.w600,
               ),
-              onSelected: (_) {
+              onSelected: isReadOnly ? null : (_) {
                 onChanged(entry.value);
               },
             );

@@ -1,44 +1,26 @@
 {
   "project_info": {
-    "project_number": "636011420760",
-    "project_id": "strokeshield-ecafb",
-    "storage_bucket": "strokeshield-ecafb.firebasestorage.app"
+    "project_number": "125822099389",
+    "project_id": "capstoness-a321d",
+    "storage_bucket": "capstoness-a321d.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:636011420760:android:d6a13f23454f2be717be2d",
+        "mobilesdk_app_id": "1:125822099389:android:a97aec9bc74c67deb73cd4",
         "android_client_info": {
           "package_name": "com.capstone.flutter_capstoness"
         }
       },
-      "oauth_client": [
-        {
-          "client_id": "636011420760-n5o4tu93m1jcsq4rqb35rdvgvmo4dk79.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.capstone.flutter_capstoness",
-            "certificate_hash": "2a6464af3e66ced9f3ceec71a41113ee361ab5df"
-          }
-        },
-        {
-          "client_id": "636011420760-j38mr8soc86ulukhjqgicfhce7co4q7d.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
+      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyAKKNdIZUt4hhaNvsdLZOy3fQsuwRQ4NnA"
+          "current_key": "AIzaSyDH2wTmjaHxg4rqvwIhY7SYatahIh0Nynk"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "636011420760-j38mr8soc86ulukhjqgicfhce7co4q7d.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
+          "other_platform_oauth_client": []
         }
       }
     }

@@ -22,16 +22,52 @@ class DailyMenuView extends GetView<DailyMenuController> {
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Obx(() {
-          if (controller.menuData.isEmpty) {
+          if (controller.isLoading.value) {
             return const Center(child: CircularProgressIndicator());
+          }
+
+          if (controller.errorMessage.isNotEmpty) {
+            return Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.error_outline, color: Colors.pinkAccent, size: 48),
+                  const SizedBox(height: 12),
+                  Text(
+                    controller.errorMessage.value,
+                    style: GoogleFonts.poppins(fontSize: 14),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 16),
+                  ElevatedButton(
+                    onPressed: () => controller.fetchMenuFromAPI(),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.pinkAccent,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    child: Text('Coba Lagi', style: GoogleFonts.poppins(color: Colors.white)),
+                  ),
+                ],
+              ),
+            );
+          }
+
+          if (controller.menuData.isEmpty) {
+            return Center(
+              child: Text(
+                'Belum ada data menu harian.',
+                style: GoogleFonts.poppins(fontSize: 14),
+              ),
+            );
           }
 
           return ListView(
             children: controller.menuData.entries.map((entry) {
               final kondisi = entry.key;
               final menuList = entry.value;
-              final index = controller.menuIndex % menuList.length;
-              final menu = menuList[index];
+              final menu = controller.getMenuForCondition(menuList);
 
               return Container(
                 margin: const EdgeInsets.only(bottom: 20),

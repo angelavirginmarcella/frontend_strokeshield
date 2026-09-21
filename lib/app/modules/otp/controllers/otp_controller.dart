@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_capstoness/app/services/api_service.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
@@ -8,9 +9,7 @@ class OtpController extends GetxController {
   final otpController = TextEditingController();
   final isLoading = false.obs;
 
-   final String baseUrl = "https://burro-growing-falcon.ngrok-free.app"; // Ganti dengan base URL API-mu
-  // final String baseUrl =
-     // "http://192.168.18.5:5000"; // Ganti dengan base URL API-mu
+  String get baseUrl => Get.find<ApiService>().baseUrl;
 
   @override
   void onInit() {

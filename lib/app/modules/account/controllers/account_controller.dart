@@ -13,10 +13,15 @@ class AccountController extends GetxController {
   var email = ''.obs;
   var password = ''.obs;
   var profileImagePath = ''.obs;
+  var tanggalLahir = ''.obs;
+  var jenisKelamin = ''.obs;
+  var tinggiBadan = ''.obs;
 
   late TextEditingController usernameController;
   late TextEditingController emailController;
   late TextEditingController passwordController;
+  late TextEditingController tanggalLahirController;
+  late TextEditingController tinggiBadanController;
 
   final userController = Get.find<UserController>();
 
@@ -26,6 +31,8 @@ class AccountController extends GetxController {
     usernameController = TextEditingController();
     emailController = TextEditingController();
     passwordController = TextEditingController();
+    tanggalLahirController = TextEditingController();
+    tinggiBadanController = TextEditingController();
     _loadUserData();
   }
 
@@ -34,6 +41,9 @@ class AccountController extends GetxController {
     username.value = prefs.getString('user_name') ?? 'Pengguna';
     email.value = prefs.getString('user_email') ?? '';
     password.value = prefs.getString('user_password') ?? '';
+    tanggalLahir.value = prefs.getString('user_tanggal_lahir') ?? '';
+    jenisKelamin.value = prefs.getString('user_jenis_kelamin') ?? '';
+    tinggiBadan.value = prefs.getString('user_tinggi_badan') ?? '';
     
     // Muat foto secara cerdas berdasarkan key spesifik email untuk persistensi multi-user
     if (email.value.isNotEmpty) {
@@ -45,6 +55,8 @@ class AccountController extends GetxController {
     usernameController.text = username.value;
     emailController.text = email.value;
     passwordController.text = password.value;
+    tanggalLahirController.text = tanggalLahir.value;
+    tinggiBadanController.text = tinggiBadan.value;
 
     userController.setUsername(username.value);
   }
@@ -53,6 +65,9 @@ class AccountController extends GetxController {
     final nameVal = usernameController.text.trim();
     final emailVal = emailController.text.trim();
     final passwordVal = passwordController.text.trim();
+    final tanggalLahirVal = tanggalLahirController.text.trim();
+    final tinggiBadanVal = tinggiBadanController.text.trim();
+    final jenisKelaminVal = jenisKelamin.value;
 
     if (nameVal.isEmpty || emailVal.isEmpty) {
       Get.snackbar('Error', 'Nama dan Email tidak boleh kosong');
@@ -88,6 +103,9 @@ class AccountController extends GetxController {
         email: emailVal,
         password: passwordVal,
         fotoProfil: base64Photo,
+        tanggalLahir: tanggalLahirVal,
+        jenisKelamin: jenisKelaminVal,
+        tinggiBadan: tinggiBadanVal,
       );
 
       if (response['status'] == 'success') {
@@ -95,6 +113,9 @@ class AccountController extends GetxController {
         await prefs.setString('user_name', nameVal);
         await prefs.setString('user_email', emailVal);
         await prefs.setString('user_password', passwordVal);
+        await prefs.setString('user_tanggal_lahir', tanggalLahirVal);
+        await prefs.setString('user_jenis_kelamin', jenisKelaminVal);
+        await prefs.setString('user_tinggi_badan', tinggiBadanVal);
         
         if (profileImagePath.value.isNotEmpty) {
           final photoToSave = base64Photo ?? profileImagePath.value;
@@ -109,6 +130,9 @@ class AccountController extends GetxController {
         username.value = nameVal;
         email.value = emailVal;
         password.value = passwordVal;
+        tanggalLahir.value = tanggalLahirVal;
+        jenisKelamin.value = jenisKelaminVal;
+        tinggiBadan.value = tinggiBadanVal;
 
         userController.setUsername(username.value);
 
@@ -145,6 +169,9 @@ class AccountController extends GetxController {
     await prefs.remove('user_name');
     await prefs.remove('user_password');
     await prefs.remove('user_photo');
+    await prefs.remove('user_tanggal_lahir');
+    await prefs.remove('user_jenis_kelamin');
+    await prefs.remove('user_tinggi_badan');
     
     profileImagePath.value = '';
 
